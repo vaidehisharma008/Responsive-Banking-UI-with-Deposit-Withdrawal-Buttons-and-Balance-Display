@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Responsive Banking UI</title>
+  <style>
+ * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+   }
+
+   body {   
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #efefef;
+        font-family: Arial, sans-serif;
+   }
+
+  .bank-box {
+     background-color: #ffffff;
+     padding: 30px;
+     border-radius: 15px;
+     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+     width: 90%;
+     max-width: 350px;
+     text-align: center;
+}
+#balance {
+     font-size: 2.5rem;
+     color: green;
+     margin-bottom: 20px;
+}
+
+#amount {
+    width: 80%;
+    padding: 10px;
+    margin-bottom: 20px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.btn {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+   .deposit {
+        background-color: #28a745;
+        color: white;
+ }
+
+  .deposit:hover {
+        background-color: #218838;
+ }
+
+.withdraw {
+ background-color: #dc3545;
+ color: white;
+}
+.withdraw:hover {
+        background-color: #c82333;
+ }
+
+#message {
+  margin-top: 15px;
+  font-weight: bold;
+  color: #333;
+}
+
+@media (max-width: 480px) {
+        .bank-box {
+        padding: 20px;
+}
+}
+</style>
+</head>
+<body>
+<div class="bank-box">
+<div id="balance">₹0</div>
+
+<input
+type="number"
+id="amount"
+placeholder="Enter amount"
+ />
+<button class="btn deposit" onclick="deposit()">Deposit</button>
+<button class="btn withdraw" onclick="withdraw()">Withdraw</button>
+<p id="message"></p>
+</div>
+<script>
+let balance = 0;
+function updateDisplay() {
+document.getElementById("balance").innerText = `₹${balance}`;
+}
+
+function deposit() {
+        const amount = parseInt(document.getElementById("amount").value);
+        if (isNaN(amount) || amount <= 0) {
+        document.getElementById("message").innerText = "Please enter a valid deposit amount!";
+return;
+ }
+balance += amount;
+updateDisplay();
+     document.getElementById("message").innerText = `₹${amount} deposited successfully!`;
+     document.getElementById("amount").value = "";
+}
+function withdraw() {
+const amount = parseInt(document.getElementById("amount").value);
+if (isNaN(amount) || amount <= 0) {
+       document.getElementById("message").innerText = "Please enter a valid withdrawal amount!";
+       return;
+}
+if (amount > balance) {
+   document.getElementById("message").innerText = "Insufficient balance!";
+   return;
+ }
+balance -= amount;
+updateDisplay();
+document.getElementById("message").innerText = `₹${amount} withdrawn successfully!`;
+document.getElementById("amount").value = "";
+}
+</script>
+</body>
+</html>
